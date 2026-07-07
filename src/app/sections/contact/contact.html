@@ -1,0 +1,51 @@
+<section id="contact" class="contact">
+  <div class="noise-overlay"></div>
+  <img
+    class="contact__watermark drift"
+    src="assets/brand/logo-white.png"
+    alt=""
+    aria-hidden="true"
+    style="--drift-x: 2%; --drift-y: -1.4%; --drift-rot-a: -3deg; --drift-rot-b: 1deg; --drift-dur: 27s;"
+  />
+
+  <div class="container contact__grid">
+    <div appReveal>
+      <app-section-heading
+        eyebrow="Quedemos en contacto"
+        title="Nuevas raíces"
+        subtitle="Recibe primero las nuevas fechas y lanzamientos. Sin ruido, solo lo esencial."
+      />
+
+      <form class="contact__form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="contact__field">
+          <label for="email" class="visually-hidden">Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="tu@correo.com"
+            autocomplete="email"
+          />
+          <button type="submit" class="btn btn--primary">Unirme</button>
+        </div>
+
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <p class="contact__error">Escribe un correo válido para continuar.</p>
+        }
+
+        @if (submitted()) {
+          <p class="contact__success">Gracias — te avisaremos antes que a nadie.</p>
+        }
+      </form>
+    </div>
+
+    <div class="contact__aside" appReveal>
+      <p class="contact__label">Síguenos</p>
+      <ul class="contact__social">
+        @for (social of socialLinks(); track social.icon) {
+          <li><a [href]="social.url" target="_blank" rel="noopener">{{ social.label }}</a></li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

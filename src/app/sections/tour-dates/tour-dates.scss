@@ -1,0 +1,180 @@
+.tour {
+  position: relative;
+  background: var(--bg-raised);
+  padding-block: var(--space-6);
+}
+
+.tour__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.tour__row {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border-soft);
+  position: relative;
+  transition: background-color var(--dur-fast) var(--ease-organic);
+
+  &:hover {
+    background: rgba(111, 224, 200, 0.05);
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr auto;
+    row-gap: var(--space-1);
+  }
+}
+
+.tour__date {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--glow-300);
+}
+
+.tour__place {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-weight: 500;
+    color: var(--paper);
+  }
+}
+
+.tour__venue {
+  font-size: 0.85rem;
+  color: var(--paper-faint);
+}
+
+.tour__status {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  white-space: nowrap;
+
+  @media (max-width: 720px) {
+    order: 3;
+  }
+}
+
+.tour__status--available {
+  color: var(--moss-300);
+  border-color: rgba(111, 224, 200, 0.4);
+}
+
+.tour__status--soon {
+  color: var(--glow-300);
+  border-color: rgba(225, 79, 174, 0.35);
+}
+
+.tour__status--soldout {
+  color: var(--paper-faint);
+}
+
+.tour__cta {
+  padding: 0.55rem 1.2rem;
+  font-size: 0.85rem;
+
+  @media (max-width: 720px) {
+    order: 4;
+  }
+}
+
+.tour__cta--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.tour__empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--radius-md);
+}
+
+.tour__empty-text {
+  color: var(--paper-dim);
+  max-width: 42ch;
+}
+
+.tour__booking {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-soft);
+}
+
+.tour__booking-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+.tour__booking-email {
+  display: inline-block;
+  margin-top: var(--space-1);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--paper);
+  transition: color var(--dur-fast) var(--ease-organic);
+
+  &:hover {
+    color: var(--glow-300);
+  }
+}
+
+.tour__docs {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: var(--space-3);
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tour__doc-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--dur-fast) var(--ease-organic);
+
+  &:hover {
+    border-color: var(--glow-500);
+
+    .tour__doc-title {
+      color: var(--glow-300);
+    }
+  }
+}
+
+.tour__doc-title {
+  color: var(--paper);
+  font-size: 0.95rem;
+  transition: color var(--dur-fast) var(--ease-organic);
+}
+
+.tour__doc-desc {
+  font-size: 0.8rem;
+  color: var(--paper-faint);
+}

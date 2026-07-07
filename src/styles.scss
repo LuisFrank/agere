@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Agere — Design tokens & global styles
+   Concept: identidad real de la banda — raíz y agua (teal/turquesa) más el
+   acento vibrante de la marca (magenta), sobre negro profundo. Los nombres
+   de token (moss/bark/stone/glow) se conservan por compatibilidad interna,
+   pero ahora portan la paleta oficial de Agere New Roots Music.
+   ========================================================================== */
+
+:root {
+  /* Color — raíz / agua (teal) */
+  --moss-900: #0a2420;
+  --moss-800: #0e332c;
+  --moss-700: #144539;
+  --moss-500: #1f9683;
+  --moss-300: #6fe0c8;
+  --moss-200: #b9f5e6;
+
+  /* Color — identidad (magenta / plum, casi negro) */
+  --bark-900: #170a18;
+  --bark-700: #3a1240;
+  --bark-500: #a13aa0;
+  --bark-300: #e28fda;
+
+  /* Color — piedra (neutro, fotografías) */
+  --stone-700: #3d4542;
+  --stone-500: #737d78;
+  --stone-300: #b6bfba;
+  --mist-100: #dee6e2;
+
+  /* Color — acento de marca */
+  --glow-500: #e14fae;
+  --glow-300: #f7abdf;
+  --glow-soft: rgba(225, 79, 174, 0.18);
+
+  /* Neutros */
+  --ink: #070f0d;
+  --paper: #f4f6f4;
+  --paper-dim: rgba(244, 246, 244, 0.72);
+  --paper-faint: rgba(244, 246, 244, 0.45);
+
+  /* Superficies */
+  --bg-base: var(--ink);
+  --bg-raised: #0d1f1b;
+  --border-soft: rgba(244, 246, 244, 0.12);
+
+  /* Tipografía */
+  --font-display: 'Anton', 'Impact', sans-serif;
+  --font-body: 'Quicksand', 'Work Sans', 'Segoe UI', sans-serif;
+
+  /* Espaciado */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --space-7: 9rem;
+
+  /* Layout */
+  --container-w: 1180px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+
+  /* Movimiento */
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 220ms;
+  --dur-med: 480ms;
+  --dur-slow: 900ms;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-base);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--glow-500);
+  color: var(--ink);
+}
+
+/* Scrollbar — sutil, coherente con el tema oscuro */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bark-500);
+  border-radius: var(--radius-md);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Utilidades compartidas                                                  */
+/* ---------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--glow-300);
+
+  &::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-organic),
+    background-color var(--dur-fast) var(--ease-organic),
+    border-color var(--dur-fast) var(--ease-organic),
+    color var(--dur-fast) var(--ease-organic);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn--primary {
+  background: var(--glow-500);
+  color: var(--ink);
+
+  &:hover {
+    background: var(--glow-300);
+  }
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border-soft);
+  color: var(--paper);
+
+  &:hover {
+    border-color: var(--glow-500);
+    color: var(--glow-300);
+  }
+}
+
+/* Textura de grano sutil superpuesta a secciones oscuras */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Revelado al hacer scroll, activado por [appReveal] */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--dur-slow) var(--ease-organic),
+    transform var(--dur-slow) var(--ease-organic);
+}
+
+[data-reveal='in'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Flotación — para las piezas "objeto suspendido en el aire" (portal del  */
+/* hero, escultura de bio, fragmentos de la galería).                      */
+/* ---------------------------------------------------------------------- */
+
+@keyframes agere-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(calc(-1 * var(--float-amp, 12px))) rotate(var(--float-rot, 1deg));
+  }
+}
+
+.floaty {
+  animation: agere-float var(--float-dur, 6s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  will-change: transform;
+}
+
+/* Sombra de contacto: se encoge/atenúa en el punto más alto del vuelo para
+   vender la ilusión de gravedad cero. Debe compartir --float-dur/--float-delay
+   con su .floaty asociado (vía herencia de custom properties) para ir en fase. */
+@keyframes agere-shadow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(0.8);
+    opacity: 0.26;
+  }
+}
+
+.floaty-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: 70%;
+  height: 14%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent 75%);
+  filter: blur(4px);
+  animation: agere-shadow-pulse var(--float-dur, 6s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  pointer-events: none;
+}
+
+/* Deriva orgánica — para marcas de agua y elementos ambientales que deben
+   sentirse como agua, viento u hoja: un vaivén lento y suave, sin rebote. */
+@keyframes agere-drift {
+  0%, 100% {
+    transform: translate(0, 0) rotate(var(--drift-rot-a, 0deg));
+  }
+  50% {
+    transform: translate(var(--drift-x, 2.5%), var(--drift-y, -1.8%)) rotate(var(--drift-rot-b, 2deg));
+  }
+}
+
+.drift {
+  animation: agere-drift var(--drift-dur, 24s) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Parallax al hacer scroll — progressive enhancement, no-op si el navegador
+   no soporta scroll-driven animations. */
+@supports (animation-timeline: scroll()) {
+  .parallax {
+    animation: agere-parallax linear both;
+    animation-timeline: scroll(nearest block);
+    animation-range: entry 0% cover 60%;
+  }
+}
+
+@keyframes agere-parallax {
+  from {
+    transform: translateY(var(--parallax-from, 36px));
+  }
+  to {
+    transform: translateY(var(--parallax-to, -36px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .floaty,
+  .floaty-shadow,
+  .parallax,
+  .drift {
+    animation: none;
+  }
+}

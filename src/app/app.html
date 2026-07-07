@@ -1,0 +1,29 @@
+@if (splashVisible()) {
+  <div class="splash" [class.splash--hide]="splashHiding()">
+    <img class="splash__logo" src="assets/brand/logo-white.png" alt="Agere — New Roots Music" />
+  </div>
+}
+
+<app-navbar />
+
+<main>
+  <app-hero />
+  <app-organic-divider color="var(--bg-raised)" />
+
+  <app-bio />
+  <app-organic-divider color="var(--bg-base)" />
+
+  <app-music />
+  <app-organic-divider color="var(--bg-raised)" />
+
+  <app-tour-dates />
+  <app-organic-divider color="var(--bg-base)" />
+
+  <app-gallery />
+  <app-organic-divider color="var(--moss-900)" />
+
+  <app-contact />
+  <app-organic-divider color="var(--bark-900)" />
+</main>
+
+<app-footer />

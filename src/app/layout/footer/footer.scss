@@ -1,0 +1,107 @@
+.footer {
+  position: relative;
+  background: var(--bark-900);
+  padding-block: var(--space-6) var(--space-3);
+  overflow: hidden;
+}
+
+.footer__noise {
+  opacity: 0.15;
+}
+
+.footer__watermark {
+  position: absolute;
+  z-index: 0;
+  bottom: -16%;
+  right: -6%;
+  width: min(40vw, 460px);
+  height: auto;
+  opacity: 0.09;
+  mix-blend-mode: soft-light;
+  mask-image: radial-gradient(60% 60% at 55% 45%, black 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(60% 60% at 55% 45%, black 45%, transparent 100%);
+  pointer-events: none;
+}
+
+.footer__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-soft);
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer__logo-mark {
+  height: 2.75rem;
+  width: auto;
+  margin-bottom: var(--space-2);
+}
+
+.footer__logo {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.footer__tagline {
+  margin-top: var(--space-1);
+  color: var(--paper-faint);
+  font-style: italic;
+  max-width: 32ch;
+}
+
+.footer__nav,
+.footer__social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  a {
+    color: var(--paper-dim);
+    font-size: 0.95rem;
+    transition: color var(--dur-fast) var(--ease-organic);
+
+    &:hover {
+      color: var(--glow-300);
+    }
+  }
+}
+
+.footer__bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  font-size: 0.8rem;
+  color: var(--paper-faint);
+
+  @media (max-width: 560px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.footer__top {
+  background: transparent;
+  border: none;
+  color: var(--paper-dim);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: color var(--dur-fast) var(--ease-organic);
+
+  &:hover {
+    color: var(--glow-300);
+  }
+}

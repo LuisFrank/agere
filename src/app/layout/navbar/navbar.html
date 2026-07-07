@@ -1,0 +1,46 @@
+<nav class="navbar" [class.navbar--scrolled]="scrolled()">
+  <div class="navbar__inner container">
+    <a class="navbar__brand" href="#hero" (click)="$event.preventDefault(); go('hero')">
+      <img class="navbar__logo" src="assets/brand/logo-white.png" alt="" />
+      <span>{{ bandName }}</span>
+    </a>
+
+    <ul class="navbar__links">
+      @for (link of navLinks(); track link.sectionId) {
+        <li>
+          <a
+            href="#{{ link.sectionId }}"
+            class="navbar__link"
+            [class.navbar__link--active]="activeSectionId() === link.sectionId"
+            (click)="$event.preventDefault(); go(link.sectionId)"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <button
+      class="navbar__toggle"
+      type="button"
+      [class.navbar__toggle--open]="menuOpen()"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Abrir menú"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  @if (menuOpen()) {
+    <ul class="navbar__mobile">
+      @for (link of navLinks(); track link.sectionId) {
+        <li>
+          <a href="#{{ link.sectionId }}" (click)="$event.preventDefault(); go(link.sectionId)">
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</nav>
