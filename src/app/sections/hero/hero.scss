@@ -110,6 +110,26 @@
   }
 }
 
+/* Capa de agua — reutiliza el isotipo de ola de la marca como una         */
+/* insinuación de movimiento acuático, casi imperceptible, con la misma    */
+/* deriva orgánica (.drift) que ya usa la marca de agua del logo.          */
+.hero__water {
+  position: absolute;
+  z-index: 1;
+  bottom: 3%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(52vw, 480px);
+  opacity: 0.14;
+  mix-blend-mode: screen;
+  pointer-events: none;
+
+  @media (max-width: 900px) {
+    width: min(80vw, 360px);
+    opacity: 0.1;
+  }
+}
+
 /* Marca de agua del isotipo — grande, monocromática, con los bordes       */
 /* difuminados (mask) para que se funda con el fondo, y una deriva lenta   */
 /* que evoca agua/viento en vez de un simple vaivén mecánico.              */
@@ -211,6 +231,29 @@
   letter-spacing: 0.05em;
   color: var(--paper);
   text-shadow: 0 0 60px rgba(225, 79, 174, 0.22);
+  transition: transform var(--dur-med) var(--ease-organic);
+}
+
+/* Textura orgánica en el título: un ruido SVG (mismo truco que             */
+/* .noise-overlay, sin peso de imagen) mezclado sobre un degradado          */
+/* moss→bark, recortado al texto. Con fallback de color sólido si el       */
+/* navegador no soporta background-clip: text.                             */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero__title {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, var(--moss-200) 0%, var(--moss-500) 45%, var(--bark-500) 78%, var(--glow-300) 100%);
+    background-size: 180px 180px, cover;
+    background-blend-mode: overlay;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero__title:hover {
+    transform: scale(1.015);
+  }
 }
 
 .hero__tagline {

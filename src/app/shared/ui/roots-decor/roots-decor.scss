@@ -1,0 +1,106 @@
+:host {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  display: block;
+  width: clamp(120px, 16vw, 220px);
+  max-height: 72%;
+  opacity: 0.6;
+  pointer-events: none;
+
+  @media (max-width: 900px) {
+    width: clamp(90px, 22vw, 140px);
+    opacity: 0.4;
+  }
+}
+
+:host(.roots-decor--left) {
+  left: 0;
+}
+
+:host(.roots-decor--right) {
+  right: 0;
+}
+
+.roots-decor__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* El flip va en el SVG interno (no en :host) para no pisar el transform     */
+/* que aplican las variantes de movimiento (drift/parallax) sobre el host.  */
+:host(.roots-decor--right) .roots-decor__svg {
+  transform: scaleX(-1);
+}
+
+/* Variante "drift": vaivén continuo tipo viento, reutilizando la misma      */
+/* curva (agere-drift, definida en styles.scss) que ya usan las marcas de   */
+/* agua del logo — para que la raíz nunca esté del todo quieta.             */
+:host(.roots-decor--drift) {
+  --drift-x: 1.4%;
+  --drift-y: -1%;
+  --drift-rot-a: -1deg;
+  --drift-rot-b: 1.4deg;
+  animation: agere-drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Variante "parallax": se desplaza a otra velocidad que el resto del       */
+/* scroll (misma técnica que hero__glow), dando sensación de profundidad —  */
+/* a diferencia del reveal por entrada, este uso de scroll() sí es el       */
+/* correcto: no necesita saber cuándo el elemento entra en pantalla, solo   */
+/* seguir el progreso global del scroll.                                   */
+@supports (animation-timeline: scroll()) {
+  :host(.roots-decor--parallax) {
+    --parallax-from: 18px;
+    --parallax-to: -18px;
+    animation: agere-parallax linear both;
+    /* "root", no "nearest": la sección contenedora (.hero, .music…) tiene
+       overflow: hidden, lo que la vuelve su propio scroll container — como
+       nunca hace scroll internamente, "nearest" queda fijo en 0% siempre. */
+    animation-timeline: scroll(root block);
+    will-change: transform;
+  }
+}
+
+/* "Se dibuja" al entrar en el viewport vía [appReveal] (IntersectionObserver).
+   animation-timeline: scroll() no sirve para esto: mide el scroll de toda la
+   página, no la entrada del propio elemento, así que el trazo quedaba
+   siempre en su estado inicial (oculto). */
+.roots-decor__path {
+  fill: none;
+  stroke: var(--moss-500);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.6s var(--ease-organic);
+
+  &:nth-child(2) {
+    stroke: var(--moss-300);
+    opacity: 0.7;
+    transition-delay: 0.15s;
+  }
+
+  &:nth-child(3) {
+    stroke: var(--bark-500);
+    opacity: 0.5;
+    transition-delay: 0.3s;
+  }
+}
+
+.roots-decor__svg[data-reveal='in'] .roots-decor__path {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roots-decor__path {
+    transition: none;
+  }
+
+  :host(.roots-decor--drift),
+  :host(.roots-decor--parallax) {
+    animation: none;
+  }
+}

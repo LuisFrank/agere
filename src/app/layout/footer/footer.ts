@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { ContentService } from '../../core/services/content';
 import { ScrollService } from '../../core/services/scroll';
+import { RootsDecor } from '../../shared/ui/roots-decor/roots-decor';
 
 @Component({
   selector: 'app-footer',
+  imports: [RootsDecor],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })

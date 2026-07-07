@@ -3,6 +3,7 @@ import { ContentService } from '../../core/services/content';
 import { ScrollService } from '../../core/services/scroll';
 import { Reveal } from '../../shared/directives/reveal';
 import { Tilt } from '../../shared/directives/tilt';
+import { RootsDecor } from '../../shared/ui/roots-decor/roots-decor';
 
 const PARTICLE_COUNT = 22;
 
@@ -14,7 +15,7 @@ function seeded(index: number, salt: number): number {
 
 @Component({
   selector: 'app-hero',
-  imports: [Reveal, Tilt],
+  imports: [Reveal, Tilt, RootsDecor],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

@@ -24,6 +24,8 @@
 }
 
 .bio__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
   align-items: center;

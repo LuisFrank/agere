@@ -23,6 +23,11 @@
   }
 }
 
+.container {
+  position: relative;
+  z-index: 1;
+}
+
 .gallery__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

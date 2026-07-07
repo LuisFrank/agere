@@ -25,6 +25,7 @@
 
 .footer__inner {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: var(--space-4);
@@ -79,6 +80,7 @@
 
 .footer__bottom {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
